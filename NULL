@@ -1,0 +1,1224 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NULL // Protocolo de Clasificación</title>
+
+<style>
+
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #030508;
+    font-family: "Courier New", monospace;
+    color: #e8f7ff;
+}
+
+/* =========================================================
+   FONDO
+========================================================= */
+
+body {
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(20, 75, 100, 0.18),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #020305,
+            #071018,
+            #020305
+        );
+}
+
+/* Grid tecnológico */
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(100, 180, 220, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(100, 180, 220, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    animation: gridMove 12s linear infinite;
+
+    pointer-events: none;
+}
+
+@keyframes gridMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(45px);
+    }
+}
+
+/* =========================================================
+   VIGNETTE
+========================================================= */
+
+.vignette {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(0,0,0,0.85) 100%
+        );
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+/* =========================================================
+   SCANLINES
+========================================================= */
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 3px,
+            rgba(255,255,255,0.018) 4px
+        );
+
+    pointer-events: none;
+
+    z-index: 19;
+}
+
+/* =========================================================
+   PARTICULAS
+========================================================= */
+
+.particles {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+.particle {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: rgba(120, 220, 255, 0.8);
+
+    box-shadow:
+        0 0 8px rgba(80, 210, 255, 0.8);
+
+    animation:
+        floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+
+    from {
+        transform:
+            translateY(110vh)
+            translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(-10vh)
+            translateX(80px);
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.main {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    z-index: 10;
+}
+
+/* =========================================================
+   INTERFAZ
+========================================================= */
+
+.interface {
+
+    width: min(900px, 92vw);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+
+    position: relative;
+}
+
+/* =========================================================
+   TEXTO DE SISTEMA
+========================================================= */
+
+.system-status {
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    color: #55cfff;
+
+    opacity: 0.8;
+
+    min-height: 18px;
+
+    text-shadow:
+        0 0 8px rgba(50,200,255,0.8);
+}
+
+.system-status.warning {
+    color: #ff5964;
+
+    text-shadow:
+        0 0 10px rgba(255,50,60,0.8);
+}
+
+/* =========================================================
+   LOGO DE ALAS
+========================================================= */
+
+.logo-container {
+
+    width: min(500px, 80vw);
+
+    height: 260px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+}
+
+/* Aura */
+
+.logo-container::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(50,190,255,0.16),
+            transparent 68%
+        );
+
+    filter: blur(15px);
+
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,100% {
+        transform: scale(0.95);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+/* SVG */
+
+.wings {
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    z-index: 2;
+
+    filter:
+        drop-shadow(0 0 8px rgba(50,200,255,0.65))
+        drop-shadow(0 0 25px rgba(50,150,255,0.25));
+
+    animation:
+        logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* =========================================================
+   TITULO
+========================================================= */
+
+.title {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-weight: 900;
+
+    font-size:
+        clamp(48px, 9vw, 100px);
+
+    letter-spacing:
+        clamp(8px, 2vw, 20px);
+
+    color: #f1fbff;
+
+    text-shadow:
+
+        0 0 5px rgba(255,255,255,0.8),
+
+        0 0 15px rgba(70,200,255,0.8),
+
+        0 0 35px rgba(20,130,200,0.7);
+
+    position: relative;
+
+    animation: titleGlitch 5s infinite;
+}
+
+@keyframes titleGlitch {
+
+    0%, 93%, 100% {
+        transform: translate(0);
+    }
+
+    94% {
+        transform: translate(-2px, 1px);
+    }
+
+    95% {
+        transform: translate(2px, -1px);
+    }
+
+    96% {
+        transform: translate(-1px, 0);
+    }
+}
+
+/* =========================================================
+   SUBTITULO
+========================================================= */
+
+.subtitle {
+
+    font-size:
+        clamp(12px, 2vw, 18px);
+
+    letter-spacing:
+        clamp(3px, 1vw, 7px);
+
+    color: #7fdcff;
+
+    text-transform: uppercase;
+
+    opacity: 0.9;
+}
+
+/* =========================================================
+   MENSAJE NULL
+========================================================= */
+
+.null-message {
+
+    min-height: 30px;
+
+    margin-top: 5px;
+
+    font-size:
+        clamp(11px, 1.8vw, 15px);
+
+    letter-spacing: 2px;
+
+    color: #839ba8;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   BOTON
+========================================================= */
+
+.start-button {
+
+    position: relative;
+
+    margin-top: 15px;
+
+    padding:
+        17px 42px;
+
+    min-width: 250px;
+
+    border: 1px solid #4ed7ff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20,100,130,0.2),
+            rgba(10,30,45,0.8)
+        );
+
+    color: #e9faff;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        0.25s ease;
+
+    box-shadow:
+        0 0 15px rgba(40,190,255,0.15);
+
+    overflow: hidden;
+}
+
+.start-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(120,230,255,0.25),
+            transparent
+        );
+
+    transition: 0.5s;
+}
+
+.start-button:hover::before {
+
+    left: 100%;
+}
+
+.start-button:hover {
+
+    background:
+        rgba(30,140,180,0.25);
+
+    box-shadow:
+        0 0 25px rgba(40,200,255,0.45);
+
+    transform: translateY(-2px);
+}
+
+.start-button:active {
+
+    transform:
+        scale(0.97);
+}
+
+/* =========================================================
+   AUDIO
+========================================================= */
+
+.audio-control {
+
+    position: fixed;
+
+    top: 25px;
+    right: 25px;
+
+    z-index: 50;
+
+    border: 1px solid rgba(100,200,255,0.4);
+
+    background:
+        rgba(2,10,15,0.7);
+
+    color: #8adfff;
+
+    padding: 9px 12px;
+
+    font-family:
+        "Courier New", monospace;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    letter-spacing: 1px;
+}
+
+.audio-control:hover {
+
+    border-color: #72ddff;
+
+    box-shadow:
+        0 0 12px rgba(70,200,255,0.3);
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    position: fixed;
+
+    bottom: 18px;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: rgba(130,170,185,0.5);
+
+    z-index: 30;
+}
+
+/* =========================================================
+   TRANSICIÓN
+========================================================= */
+
+.transition {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #000;
+
+    z-index: 100;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.8s ease;
+}
+
+.transition.active {
+
+    opacity: 1;
+}
+
+/* =========================================================
+   RESPONSIVE CELULAR
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .interface {
+
+        width: 92vw;
+
+        gap: 13px;
+    }
+
+    .logo-container {
+
+        height: 200px;
+
+        width: 90vw;
+    }
+
+    .logo-container::before {
+
+        width: 220px;
+        height: 220px;
+    }
+
+    .subtitle {
+
+        line-height: 1.7;
+    }
+
+    .null-message {
+
+        max-width: 310px;
+
+        line-height: 1.7;
+    }
+
+    .start-button {
+
+        width: 85vw;
+
+        max-width: 330px;
+
+        padding: 18px 15px;
+    }
+
+    .audio-control {
+
+        top: 15px;
+        right: 15px;
+    }
+
+    .footer {
+
+        font-size: 7px;
+
+        letter-spacing: 2px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     PARTICULAS
+===================================================== -->
+
+<div class="particles" id="particles"></div>
+
+<div class="scanlines"></div>
+
+<div class="vignette"></div>
+
+<!-- =====================================================
+     AUDIO
+===================================================== -->
+
+<audio
+    id="backgroundMusic"
+    src="music.mp3"
+    loop
+    preload="auto">
+</audio>
+
+<button
+    class="audio-control"
+    id="audioButton">
+
+    🔇 AUDIO OFF
+
+</button>
+
+<!-- =====================================================
+     TRANSICIÓN
+===================================================== -->
+
+<div
+    class="transition"
+    id="transition">
+</div>
+
+<!-- =====================================================
+     CONTENIDO
+===================================================== -->
+
+<main class="main">
+
+    <section class="interface">
+
+        <div
+            class="system-status"
+            id="status">
+
+            INITIALIZING SYSTEM...
+
+        </div>
+
+
+        <!-- =================================================
+             LOGO ORIGINAL DE ALAS
+        ================================================== -->
+
+        <div class="logo-container">
+
+            <svg
+                class="wings"
+                viewBox="0 0 600 300"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <linearGradient
+                        id="wingGradient"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="100%">
+
+                        <stop
+                            offset="0%"
+                            stop-color="#d9f7ff"/>
+
+                        <stop
+                            offset="40%"
+                            stop-color="#65d9ff"/>
+
+                        <stop
+                            offset="100%"
+                            stop-color="#17485d"/>
+
+                    </linearGradient>
+
+                </defs>
+
+
+                <!-- ALA IZQUIERDA -->
+
+                <g
+                    fill="none"
+                    stroke="url(#wingGradient)"
+                    stroke-width="7"
+                    stroke-linejoin="round">
+
+                    <path
+                        d="
+                        M290 145
+                        C245 110 205 65 120 45
+                        C145 80 160 105 170 125
+                        C115 92 70 82 30 90
+                        C85 125 115 150 145 165
+                        C90 160 55 170 25 190
+                        C105 205 170 195 230 170
+                        Z"/>
+
+                    <path
+                        d="
+                        M270 155
+                        C215 150 155 130 85 105"/>
+
+                    <path
+                        d="
+                        M260 170
+                        C200 170 130 175 65 190"/>
+
+                    <path
+                        d="
+                        M245 185
+                        C185 200 130 215 95 230"/>
+
+                </g>
+
+
+                <!-- ALA DERECHA -->
+
+                <g
+                    fill="none"
+                    stroke="url(#wingGradient)"
+                    stroke-width="7"
+                    stroke-linejoin="round">
+
+                    <path
+                        d="
+                        M310 145
+                        C355 110 395 65 480 45
+                        C455 80 440 105 430 125
+                        C485 92 530 82 570 90
+                        C515 125 485 150 455 165
+                        C510 160 545 170 575 190
+                        C495 205 430 195 370 170
+                        Z"/>
+
+                    <path
+                        d="
+                        M330 155
+                        C385 150 445 130 515 105"/>
+
+                    <path
+                        d="
+                        M340 170
+                        C400 170 470 175 535 190"/>
+
+                    <path
+                        d="
+                        M355 185
+                        C415 200 470 215 505 230"/>
+
+                </g>
+
+
+                <!-- CENTRO -->
+
+                <path
+                    d="
+                    M300 75
+                    L325 135
+                    L300 225
+                    L275 135
+                    Z"
+                    fill="none"
+                    stroke="#bcefff"
+                    stroke-width="7"/>
+
+                <circle
+                    cx="300"
+                    cy="145"
+                    r="16"
+                    fill="#06131a"
+                    stroke="#8de8ff"
+                    stroke-width="5"/>
+
+            </svg>
+
+        </div>
+
+
+        <!-- =================================================
+             TITULO
+        ================================================== -->
+
+        <h1 class="title">
+            NULL
+        </h1>
+
+
+        <div class="subtitle">
+
+            PROTOCOLO DE CLASIFICACIÓN
+
+        </div>
+
+
+        <div
+            class="null-message"
+            id="message">
+
+            AGENT IDENTIFICATION REQUIRED
+
+        </div>
+
+
+        <!-- =================================================
+             BOTON
+        ================================================== -->
+
+        <button
+            class="start-button"
+            id="startButton">
+
+            ▶ INICIAR PROTOCOLO
+
+        </button>
+
+    </section>
+
+</main>
+
+
+<div class="footer">
+
+    NULL // SYSTEM 01 // CLASSIFIED ACCESS
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONFIGURACIÓN
+========================================================= */
+
+/*
+    🔴 CAMBIA ESTA URL POR TU TALLY
+
+    Ejemplo:
+
+    https://tally.so/r/XXXXXXXX
+*/
+
+const TALLY_URL =
+    "https://tally.so/r/TU-ENCUESTA";
+
+
+/* =========================================================
+   ELEMENTOS
+========================================================= */
+
+const music =
+    document.getElementById(
+        "backgroundMusic"
+    );
+
+const audioButton =
+    document.getElementById(
+        "audioButton"
+    );
+
+const startButton =
+    document.getElementById(
+        "startButton"
+    );
+
+const status =
+    document.getElementById(
+        "status"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+const transition =
+    document.getElementById(
+        "transition"
+    );
+
+
+/* =========================================================
+   CREAR PARTICULAS
+========================================================= */
+
+const particleContainer =
+    document.getElementById(
+        "particles"
+    );
+
+for (
+    let i = 0;
+    i < 55;
+    i++
+) {
+
+    const particle =
+        document.createElement(
+            "div"
+        );
+
+    particle.className =
+        "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (5 + Math.random() * 12) + "s";
+
+    particle.style.animationDelay =
+        (-Math.random() * 12) + "s";
+
+    particle.style.opacity =
+        Math.random();
+
+    particleContainer.appendChild(
+        particle
+    );
+}
+
+
+/* =========================================================
+   SECUENCIA DE INICIO
+========================================================= */
+
+const messages = [
+
+    "INITIALIZING SYSTEM...",
+
+    "CONNECTING TO NETWORK...",
+
+    "ENCRYPTION ACTIVE...",
+
+    "SCANNING AGENT...",
+
+    "NULL DETECTED."
+
+];
+
+let messageIndex = 0;
+
+function runInitialization() {
+
+    status.classList.remove(
+        "warning"
+    );
+
+    if (
+        messageIndex <
+        messages.length
+    ) {
+
+        status.textContent =
+            messages[
+                messageIndex
+            ];
+
+        if (
+            messages[
+                messageIndex
+            ] ===
+            "NULL DETECTED."
+        ) {
+
+            status.classList.add(
+                "warning"
+            );
+
+            message.textContent =
+                "CONNECTION ESTABLISHED // YOU HAVE BEEN SELECTED";
+
+        }
+
+        messageIndex++;
+
+        setTimeout(
+            runInitialization,
+            1100
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   AUDIO
+========================================================= */
+
+let audioEnabled = false;
+
+audioButton.addEventListener(
+    "click",
+    async () => {
+
+        if (!audioEnabled) {
+
+            try {
+
+                await music.play();
+
+                audioEnabled = true;
+
+                audioButton.textContent =
+                    "🔊 AUDIO ON";
+
+            }
+
+            catch (error) {
+
+                console.log(
+                    "Audio blocked:",
+                    error
+                );
+
+            }
+
+        }
+
+        else {
+
+            music.pause();
+
+            audioEnabled = false;
+
+            audioButton.textContent =
+                "🔇 AUDIO OFF";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INICIAR PROTOCOLO
+========================================================= */
+
+startButton.addEventListener(
+    "click",
+    async () => {
+
+        /*
+            Activamos música porque
+            el usuario ya interactuó.
+        */
+
+        if (!audioEnabled) {
+
+            try {
+
+                await music.play();
+
+                audioEnabled = true;
+
+                audioButton.textContent =
+                    "🔊 AUDIO ON";
+
+            }
+
+            catch (error) {
+
+                console.log(
+                    "Audio unavailable"
+                );
+
+            }
+
+        }
+
+
+        /* Mensaje */
+
+        status.textContent =
+            "ACCESS GRANTED";
+
+        status.classList.remove(
+            "warning"
+        );
+
+        message.textContent =
+            "WELCOME, AGENT.";
+
+
+        /* Botón */
+
+        startButton.textContent =
+            "ACCESSING...";
+
+        startButton.disabled =
+            true;
+
+
+        /*
+            Esperamos un poco para
+            crear sensación de transición.
+        */
+
+        setTimeout(
+            () => {
+
+                transition.classList.add(
+                    "active"
+                );
+
+            },
+            900
+        );
+
+
+        /*
+            Abrimos Tally
+        */
+
+        setTimeout(
+            () => {
+
+                window.location.href =
+                    TALLY_URL;
+
+            },
+            1700
+        );
+
+    }
+);
+
+
+/* =========================================================
+   ARRANCAR
+========================================================= */
+
+setTimeout(
+    runInitialization,
+    500
+);
+
+</script>
+
+</body>
+</html>
+``` 
